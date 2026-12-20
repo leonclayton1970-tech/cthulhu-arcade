@@ -1,0 +1,13 @@
+[Unit]
+Description=Arcade control panel as two gamepads (uinput)
+After=systemd-modules-load.service
+
+[Service]
+ExecStartPre=/sbin/modprobe uinput
+ExecStart=/usr/local/sbin/arcade-panel
+Restart=always
+RestartSec=2
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target

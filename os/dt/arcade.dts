@@ -1,0 +1,53 @@
+/* Overlay for the LGH3 2409 arcade board on top of sun8i-h3-orangepi-pc.dtb.
+ * Values from the board's own script.bin: usbc0 host_init_state=1 (USB0 as host, VBUS on PL02 already in base DT),
+ * boot_init_gpio PA15 and PG11 driven high by the vendor boot; PA15 is the board's normal_led.
+ * CPU voltage: script.bin [dvfs_table] pmu_gpio0 = PL06, pmu_level0 1.3 V / pmu_level1 1.1 V, vendor ran 1368 MHz at 1.3 V.
+ * The Orange Pi PC base DT expects a SY8106A on r_i2c instead, which this board lacks, so cpufreq-dt deferred for
+ * ever and the CPU sat at 408 MHz. Here the CPU supply becomes a GPIO regulator on PL6, as on the Orange Pi One
+ * (mainline sun8i-h3-orangepi-one.dts); binding: Documentation/devicetree/bindings/regulator/gpio-regulator.yaml.
+ * Never touch PL5 on this board: it cuts the power. */
+/dts-v1/;
+/plugin/;
+/ {
+	compatible = "allwinner,sun8i-h3";
+	fragment@0 {
+		target-path = "/soc/usb@1c19000";
+		__overlay__ { dr_mode = "host"; };
+	};
+	fragment@1 {
+		target-path = "/leds/status_led";
+		__overlay__ { linux,default-trigger = "heartbeat"; };
+	};
+	fragment@2 {
+		target = <&pio>;
+		__overlay__ {
+			pg11-hog { gpio-hog; gpios = <6 11 0>; output-high; line-name = "vendor-boot-pg11"; };
+		};
+	};
+	fragment@3 {
+		target = <&reg_vdd_cpux>;          /* the absent SY8106A */
+		__overlay__ { status = "disabled"; };
+	};
+	fragment@4 {
+		target-path = "/";
+		__overlay__ {
+			vdd_cpux_pl6: vdd-cpux-pl6 {
+				compatible = "regulator-gpio";
+				regulator-name = "vdd-cpux";
+				regulator-type = "voltage";
+				regulator-boot-on;
+				regulator-always-on;
+				regulator-min-microvolt = <1100000>;
+				regulator-max-microvolt = <1300000>;
+				regulator-ramp-delay = <50>;
+				gpios = <&r_pio 0 6 0>;     /* PL6, active high */
+				gpios-states = <1>;
+				states = <1100000 0>, <1300000 1>;
+			};
+		};
+	};
+	fragment@5 {
+		target = <&cpu0>;
+		__overlay__ { cpu-supply = <&vdd_cpux_pl6>; };
+	};
+};

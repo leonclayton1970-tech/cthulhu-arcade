@@ -1,0 +1,21 @@
+# PCSX ReARMed (PlayStation): the panel as a fighting-game pad. Written by arcade-os.
+# Panel default (autoconfig): top row Y X L, bottom row B A R. PlayStation: B = Cross, A = Circle, Y = Square,
+# X = Triangle. Top-right becomes R1 and bottom-right R2, so the rows read Square Triangle R1 / Cross Circle R2
+# (fighting games: punches on the top row, kicks on the bottom row).
+# RetroPad ids: B 0, Y 1, A 8, X 9, L 10, R 11, L2 12, R2 13.
+input_libretro_device_p1 = "1"
+input_remap_port_p1 = "0"
+input_player1_btn_b = "0"
+input_player1_btn_a = "8"
+input_player1_btn_y = "1"
+input_player1_btn_x = "9"
+input_player1_btn_l = "11"
+input_player1_btn_r = "13"
+input_libretro_device_p2 = "1"
+input_remap_port_p2 = "1"
+input_player2_btn_b = "0"
+input_player2_btn_a = "8"
+input_player2_btn_y = "1"
+input_player2_btn_x = "9"
+input_player2_btn_l = "11"
+input_player2_btn_r = "13"

@@ -1,0 +1,9 @@
+[Unit]
+Description=Write a boot report to /var/log/arcade-report.txt
+After=network.target
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 90
+ExecStart=/usr/local/sbin/arcade-report.sh
+[Install]
+WantedBy=multi-user.target

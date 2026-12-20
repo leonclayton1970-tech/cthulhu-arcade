@@ -1,0 +1,22 @@
+[
+ {
+  "title": "Cthulhu The Last Thought",
+  "system": "Made for this cabinet",
+  "year": "2026",
+  "core": "fbneo",
+  "rom": "/home/arcade/roms/lastthought/lastthought.zip",
+  "categories": [
+   "Your favourites"
+  ]
+ },
+ {
+  "title": "Dungeonheart",
+  "system": "Made for this cabinet",
+  "year": "2026",
+  "core": "dungeonheart",
+  "rom": "/home/arcade/roms/dungeonheart/dungeonheart.dh",
+  "categories": [
+   "Your favourites"
+  ]
+ }
+]

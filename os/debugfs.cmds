@@ -1,0 +1,55 @@
+cd /boot
+rm armbianEnv.txt
+write files/armbianEnv.txt armbianEnv.txt
+sif armbianEnv.txt uid 0
+sif armbianEnv.txt gid 0
+sif armbianEnv.txt mode 0100644
+cd /boot/overlay-user
+write dt/arcade.dtbo arcade.dtbo
+sif arcade.dtbo uid 0
+sif arcade.dtbo gid 0
+sif arcade.dtbo mode 0100644
+cd /root
+mkdir .ssh
+sif .ssh uid 0
+sif .ssh gid 0
+sif .ssh mode 040700
+cd /root/.ssh
+write authorized_keys authorized_keys
+sif authorized_keys uid 0
+sif authorized_keys gid 0
+sif authorized_keys mode 0100600
+cd /etc/default
+rm armbian-ramlog
+write files/armbian-ramlog armbian-ramlog
+sif armbian-ramlog uid 0
+sif armbian-ramlog gid 0
+sif armbian-ramlog mode 0100644
+cd /etc
+rm hosts
+write files/hosts hosts
+rm hostname
+write files/hostname hostname
+rm issue
+write files/issue issue
+sif hosts uid 0
+sif hosts gid 0
+sif hosts mode 0100644
+sif hostname uid 0
+sif hostname gid 0
+sif hostname mode 0100644
+sif issue uid 0
+sif issue gid 0
+sif issue mode 0100644
+cd /usr/local/sbin
+write files/arcade-report.sh arcade-report.sh
+sif arcade-report.sh uid 0
+sif arcade-report.sh gid 0
+sif arcade-report.sh mode 0100755
+cd /etc/systemd/system
+write files/arcade-report.service arcade-report.service
+sif arcade-report.service uid 0
+sif arcade-report.service gid 0
+sif arcade-report.service mode 0100644
+cd /etc/systemd/system/multi-user.target.wants
+symlink arcade-report.service /etc/systemd/system/arcade-report.service
